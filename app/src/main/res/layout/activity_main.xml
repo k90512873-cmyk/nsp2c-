@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F0F13"
+    android:padding="18dp">
+
+    <!-- ЭКРАН 1: ЗАПРОС ПАПКИ С .KEYS -->
+    <LinearLayout
+        android:id="@+id/layoutKeysSetup"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="visible">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Укажите папку с .keys"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/tvKeysStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Выберите директорию, содержащую prod.keys (и при наличии title.keys). Папки без валидных крипто-ключей будут заблокированы."
+            android:textColor="#9E9EB0"
+            android:textSize="14sp"
+            android:gravity="center" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnSelectKeysFolder"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:text="Выбрать папку с .keys"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="#E60012"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <!-- ЭКРАН 2: ИМПОРТ ВСЕГО (БАЗА, ПАТЧИ, DLC, МОДЫ) И СБОРКА C++ -->
+    <LinearLayout
+        android:id="@+id/layoutImportManager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Импорт файлов и DLC"
+                android:textColor="#FFFFFF"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnChangeKeys"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Ключи OK"
+                android:textSize="12sp"
+                android:backgroundTint="#1E2B22"
+                android:textColor="#4CAF50" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvImportSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Импортируйте базовый .nsp, обновления, DLC или любые дополнительные файлы"
+            android:textColor="#9E9EB0"
+            android:textSize="13sp" />
+
+        <ScrollView
+            android:id="@+id/scrollLog"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:background="#17171F"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tvImportedFilesList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Очередь пуста. Нажмите «Импортировать файлы» ниже."
+                android:textColor="#E2E2EC"
+                android:textSize="13sp"
+                android:fontFamily="monospace"
+                android:lineSpacingExtra="5dp" />
+        </ScrollView>
+
+        <ProgressBar
+            android:id="@+id/progressRecompile"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:indeterminate="true"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnImportAnyFiles"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_weight="1"
+                android:text="+ Импорт файлов"
+                android:backgroundTint="#282834"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnClearQueue"
+                android:layout_width="wrap_content"
+                android:layout_height="54dp"
+                android:layout_marginStart="8dp"
+                android:text="Очистить"
+                android:backgroundTint="#282834"
+                android:textColor="#FF6B6B" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnStartRecompile"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="10dp"
+            android:text="Рекомпилировать в C++ проект"
+            android:textStyle="bold"
+            android:enabled="false"
+            android:backgroundTint="#E60012"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
